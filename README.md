@@ -8,8 +8,8 @@ You can use the module two ways:
 
 ```hcl
 module "ec2_start_stop_app_with_asg" {
-  source        = "tx-pts-dai/up-down-scheduler/aws"
-  version       = "~> 1.0"
+  source  = "tx-pts-dai/up-down-scheduler/aws"
+  version = "~> 2.1"
 
   asg_scheduler = {
     downscale_cron_expression  = "0 17 * * MON-FRI"
@@ -21,8 +21,8 @@ module "ec2_start_stop_app_with_asg" {
 }
 
 module "ec2_start_stop_app_without_asg" {
-  source              = "tx-pts-dai/up-down-scheduler/aws"
-  version             = "~> 1.0"
+  source  = "tx-pts-dai/up-down-scheduler/aws"
+  version = "~> 2.1"
 
   ec2_stop_scheduler  = {
     cron_expression = "0 17 * * MON-FRI"

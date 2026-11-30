@@ -8,8 +8,9 @@ You can use the module two ways:
 
 ```hcl
 module "ec2_start_stop_app_with_asg" {
-  source        = "github.com/tx-pts-dai/terraform-aws-up-down-scheduler"
+  source        = "tx-pts-dai/up-down-scheduler/aws"
   version       = "~> 1.0"
+
   asg_scheduler = {
     downscale_cron_expression  = "0 17 * * MON-FRI"
     downscale_desired_capacity = 1
@@ -20,8 +21,9 @@ module "ec2_start_stop_app_with_asg" {
 }
 
 module "ec2_start_stop_app_without_asg" {
-  source              = "github.com/tx-pts-dai/terraform-aws-up-down-scheduler"
+  source              = "tx-pts-dai/up-down-scheduler/aws"
   version             = "~> 1.0"
+
   ec2_stop_scheduler  = {
     cron_expression = "0 17 * * MON-FRI"
     instance_ids    = ["i-xxxxxxxxxxxxx"]
